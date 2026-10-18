@@ -3,27 +3,74 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Rainbow Six Siege - Squad Showcase &amp; Randomizer</title>
     <link rel="stylesheet" href="showcase.css" />
   </head>
   <body>
     <div class="page-wrapper">
       <main class="main-content">
         <div class="container">
-          <div class="squad-selector-container">
-            <select id="squadSelector" class="squad-selector">
-              <option value="squad.json">Squad 1</option>
-              <option value="squad1.json">Squad 2</option>
-            </select>
+          <header class="app-header">
+            <h1 class="app-title">Rainbow Six Siege Squad Randomizer</h1>
+          </header>
+          <div class="controls-wrapper">
+            <div class="squad-selector-container">
+              <label for="squadSelector" class="control-label">Squad:</label>
+              <select id="squadSelector" class="squad-selector" aria-label="Select Squad">
+                <option value="squad.json">Squad 1</option>
+                <option value="squad1.json">Squad 2</option>
+              </select>
+            </div>
+            <div class="round-filters-container" role="group" aria-label="Filter by Round">
+              <button type="button" class="round-filter-btn active" data-round="all">All Rounds</button>
+              <button type="button" class="round-filter-btn" data-round="1">Round 1</button>
+              <button type="button" class="round-filter-btn" data-round="2">Round 2</button>
+              <button type="button" class="round-filter-btn" data-round="3">Round 3</button>
+            </div>
+            <div class="all-operators-btn-container">
+              <button id="changeAllBtn" class="refresh-btn refresh-all-btn" type="button">
+                🎲 Randomize All Rounds
+              </button>
+            </div>
           </div>
-          <div class="all-operators-btn-container">
-            <button id="changeAllBtn" class="refresh-btn">
-              Change All Active Operators
-            </button>
-          </div>
-          <div class="specs-features" id="squadContainer"></div>
+          <div class="specs-features" id="squadContainer" data-round-filter="all"></div>
         </div>
       </main>
+    </div>
+
+    <!-- Operator Pool Modal -->
+    <div id="rosterModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalPlayerName">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <h2 id="modalPlayerName">Operator Pool</h2>
+            <div id="modalRosterCount" class="modal-count-badge">0 / 78 Active</div>
+          </div>
+          <button id="modalCloseBtn" class="modal-close-btn" type="button" aria-label="Close modal">&times;</button>
+        </div>
+
+        <div class="modal-tabs">
+          <button id="tabAttackers" class="modal-tab active" type="button">
+            Attackers (<span id="countAttackers">39</span>/39)
+          </button>
+          <button id="tabDefenders" class="modal-tab" type="button">
+            Defenders (<span id="countDefenders">39</span>/39)
+          </button>
+        </div>
+
+        <div class="modal-toolbar">
+          <button id="modalSelectAllBtn" class="toolbar-btn" type="button">Select All</button>
+          <button id="modalDeselectAllBtn" class="toolbar-btn" type="button">Deselect All</button>
+          <button id="modalResetBtn" class="toolbar-btn reset" type="button">Reset to Default</button>
+        </div>
+
+        <div id="operatorGrid" class="operator-grid"></div>
+
+        <div class="modal-footer">
+          <button id="modalCancelBtn" class="modal-btn cancel-btn" type="button">Cancel</button>
+          <button id="modalSaveBtn" class="modal-btn save-btn" type="button">Save Pool</button>
+        </div>
+      </div>
     </div>
     <script src="script.js"></script>
   </body>

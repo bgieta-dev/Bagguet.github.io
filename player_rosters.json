@@ -1,0 +1,55 @@
+{
+  "Bagieta": {
+    "missing_attackers": [],
+    "missing_defenders": []
+  },
+  "Error": {
+    "missing_attackers": [
+      "Sens"
+    ],
+    "missing_defenders": [
+      "Skopos"
+    ]
+  },
+  "Natashi": {
+    "missing_attackers": [
+      "Buck",
+      "Capitao",
+      "Jackal",
+      "Ying",
+      "Dokkaebi",
+      "Gridlock",
+      "Nokk",
+      "Amaru",
+      "Ace",
+      "Flores",
+      "Sens",
+      "Ram"
+    ],
+    "missing_defenders": [
+      "Echo",
+      "Vigil",
+      "Alibi",
+      "Clash",
+      "Warden",
+      "Wamai",
+      "Oryx",
+      "Fenrir",
+      "Skopos",
+      "Denari",
+      "Noor"
+    ]
+  },
+  "Ramywo": {
+    "missing_attackers": [
+      "Blackbeard",
+      "Gridlock",
+      "Amaru"
+    ],
+    "missing_defenders": [
+      "Oryx",
+      "Skopos",
+      "Noor"
+    ]
+  }
+}
