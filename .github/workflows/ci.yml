@@ -1,0 +1,54 @@
+name: CI
+
+# Checks only. Pages publishing is unchanged: this workflow never deploys.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guardrails:
+    name: Lint, data, tests, secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          python-version: "3.15"
+      - name: JSON data parses
+        run: |
+          for f in player_rosters.json squad.json squad1.json; do
+            node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f"
+          done
+      - name: JavaScript syntax
+        run: |
+          node --check script.js
+          for f in scripts/*.js; do node --check "$f"; done
+      - name: Ruff blocking rules
+        run: uv tool run --from ruff@0.17.1 ruff check --target-version py315 --no-cache scripts
+      - name: Node tests
+        run: |
+          for f in scripts/test_3rounds_showcase.js scripts/test_player_presets.js scripts/stress_test_squad2.js; do
+            node "$f"
+          done
+      - name: Roster integrity
+        run: uv run --python 3.15 --no-project --with pillow python scripts/verify_roster.py
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

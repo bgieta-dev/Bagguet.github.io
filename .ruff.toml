@@ -1,0 +1,9 @@
+# Blocking set: clean on all Python today (scripts/verify_roster.py).
+# Stricter families are the touched-file rule, see .omp/rules/engineering-guardrails.md.
+target-version = "py315"
+extend-exclude = ["gallery"]
+
+[lint]
+select = ["E", "F", "W", "B"]
+# Line length is a touched-file concern, not blocking.
+ignore = ["E501"]

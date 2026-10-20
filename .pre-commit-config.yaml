@@ -1,0 +1,25 @@
+# Local gate. Install once: uv tool install pre-commit && pre-commit install
+# CI repeats the blocking checks, so --no-verify gains nothing.
+# gallery/ holds published image assets and is never inspected or rewritten.
+exclude: '^gallery/'
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: check-json
+      - id: check-yaml
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.1
+    hooks:
+      - id: ruff-check
+        args: ["--no-fix", "--target-version", "py315"]
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
