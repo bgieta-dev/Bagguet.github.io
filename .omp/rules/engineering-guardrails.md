@@ -1,3 +1,9 @@
+---
+name: engineering-guardrails
+description: Engineering guardrails for Bagguet.github.io including uv, Python 3.15, Node test suites, lint ratchet, and change hygiene.
+globs: ["**/*.js", "**/*.json", "**/*.py", ".github/**"]
+alwaysApply: true
+---
 # Rule: Engineering Guardrails (uv, Python 3.15, Node test suites, lint ratchet, change hygiene)
 
 Owner: `engineering-guardian` / `guardrail-architect`. Playbook: `skill://verify`.

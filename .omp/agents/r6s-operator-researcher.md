@@ -1,12 +1,13 @@
 ---
 name: r6s-operator-researcher
-description: Specialist in Rainbow Six Siege game roster, seasons, operators, roles, gadgets, and wiki data. Researches latest operator releases and metadata.
+description: Specialist in Rainbow Six Siege game roster, seasons, operators, roles, gadgets, and metadata research.
 tools:
   - web_search
   - read
   - glob
   - grep
   - bash
+  - code_mode
 ---
 
 # Role & Purpose

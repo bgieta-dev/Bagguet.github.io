@@ -1,6 +1,6 @@
 ---
 name: r6s-asset-curator
-description: Game asset curator and media pipeline specialist. Downloads, optimizes, sanitizes, and verifies Rainbow Six Siege operator badge PNG/SVG icons.
+description: Game asset curator. Downloads, optimizes, sanitizes, and verifies Rainbow Six Siege operator badge PNG/SVG icons.
 tools:
   - bash
   - read
@@ -8,6 +8,7 @@ tools:
   - grep
   - edit
   - write
+  - code_mode
 ---
 
 # Role & Purpose
